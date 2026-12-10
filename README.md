@@ -1,6 +1,8 @@
 # Portfolio Personal — Matias Santoro
 
-> Estudiante de Analista de Sistemas · Desarrollo Web Frontend · Disponible para proyectos freelance
+> Analista de Sistemas · Desarrollador Python & Web · Disponible para trabajar
+
+🌐 **Sitio en vivo:** https://matisantoro-05.github.io/personal-portfolio/
 
 ---
 
@@ -29,12 +31,13 @@ El proyecto no utiliza Bootstrap, Tailwind ni ninguna librería de componentes. 
 ## Árbol de Directorios
 
 ```
-portfolio/
+personal-portfolio/
 ├── index.html       # Estructura semántica completa (una sola página)
-├── style.css        # Estilos organizados en 14 bloques comentados
-├── script.js        # Interactividad: scroll, header sticky, menú móvil
+├── style.css        # Estilos organizados en bloques comentados
+├── script.js        # Scroll, header sticky, menú móvil, filtros de proyectos y cambio de idioma ES/EN
 └── img/
-    └── profile.jpg   # Foto de perfil
+    ├── profile.jpg      # Foto de perfil
+    └── project-1..6.jpg # Capturas de los proyectos
 ```
 
 ---
@@ -62,6 +65,7 @@ Las CSS Custom Properties son nativas del navegador, no requieren compilación y
 ## Contacto
 
 - **Email:** [matisantoro03@gmail.com](mailto:matisantoro03@gmail.com)
+- **LinkedIn:** [linkedin.com/in/matias-santoro-b49a25406](https://www.linkedin.com/in/matias-santoro-b49a25406)
 - **GitHub:** [github.com/matisantoro-05](https://github.com/matisantoro-05)
 
 ---

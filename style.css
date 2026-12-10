@@ -336,6 +336,35 @@ color: var(--color-text);
 width: 100%;
 }
 
+/* Botón de idioma */
+.header__lang {
+display: flex;
+align-items: center;
+gap: 5px;
+padding: 5px 10px;
+border: 1px solid var(--color-border);
+border-radius: var(--radius-sm);
+background: transparent;
+color: var(--color-text-muted);
+font-family: var(--font-mono);
+font-size: var(--text-xs);
+font-weight: 500;
+letter-spacing: 0.06em;
+cursor: pointer;
+transition: color var(--transition), border-color var(--transition);
+flex-shrink: 0;
+}
+
+.header__lang:hover {
+color: var(--color-accent);
+border-color: var(--color-accent);
+}
+
+.header__lang-icon {
+display: flex;
+align-items: center;
+}
+
 /* Botón hamburguesa — sólo visible en móvil */
 .header__hamburger {
 display: none;
@@ -687,12 +716,144 @@ border-radius: var(--radius-sm);
 
 
 /* ============================================================
-    9. CONTACTO
-    ============================================================ */
-.contact {
-    background-color: var(--color-bg-subtle);
+8. PROYECTOS
+============================================================ */
+.projects {
+background-color: var(--color-bg-subtle);
 }
 
+/* Grid: 1 columna en móvil, 2 en tablet/desktop */
+.projects__grid {
+display: grid;
+grid-template-columns: 1fr;
+gap: var(--space-6);
+}
+
+@media (min-width: 640px) {
+.projects__grid {
+    grid-template-columns: 1fr 1fr;
+}
+}
+
+/* Tarjeta de proyecto — todas iguales, dirección vertical */
+.project-card {
+background-color: var(--color-bg);
+border: 1px solid var(--color-border);
+border-radius: var(--radius-lg);
+overflow: hidden;
+transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+display: flex;
+flex-direction: column;
+}
+
+.project-card:hover {
+border-color: var(--color-accent);
+transform: translateY(-4px);
+box-shadow: var(--shadow-hover);
+}
+
+/* Imagen placeholder 16:9 */
+.project-card__img {
+aspect-ratio: 16 / 9;
+background-color: var(--color-bg-subtle);
+position: relative;
+display: flex;
+align-items: center;
+justify-content: center;
+border-bottom: 1px solid var(--color-border);
+overflow: hidden;
+}
+
+.project-card__img-placeholder {
+color: var(--color-border);
+transition: color var(--transition);
+position: relative;
+z-index: 1;
+}
+
+/* Patrón de puntos decorativo */
+.project-card__img::before {
+content: '';
+position: absolute;
+inset: 0;
+background-image: radial-gradient(var(--color-border) 1px, transparent 1px);
+background-size: 24px 24px;
+opacity: .8;
+}
+
+.project-card:hover .project-card__img-placeholder {
+color: var(--color-accent);
+}
+
+/* Badge de tecnología sobre la imagen */
+.project-card__tag {
+position: absolute;
+top: var(--space-4);
+right: var(--space-4);
+font-family: var(--font-mono);
+font-size: var(--text-xs);
+letter-spacing: 0.08em;
+color: var(--color-text);
+background-color: var(--color-bg);
+border: 1px solid var(--color-border);
+padding: 3px var(--space-3);
+border-radius: var(--radius-sm);
+z-index: 1;
+}
+
+/* Cuerpo */
+.project-card__body {
+padding: var(--space-6);
+flex: 1;
+}
+
+.project-card__title {
+font-family: var(--font-display);
+font-size: var(--text-xl);
+font-weight: 700;
+color: var(--color-text);
+margin-bottom: var(--space-3);
+line-height: 1.25;
+}
+
+.project-card__desc {
+font-size: var(--text-sm);
+color: var(--color-text-muted);
+line-height: 1.65;
+margin-bottom: var(--space-4);
+}
+
+/* Tags de tecnología */
+.project-card__meta {
+display: flex;
+flex-wrap: wrap;
+gap: var(--space-2);
+}
+
+.tech-tag {
+font-family: var(--font-mono);
+font-size: 0.65rem;
+letter-spacing: 0.08em;
+text-transform: uppercase;
+color: var(--color-text-muted);
+background-color: var(--color-bg-subtle);
+border: 1px solid var(--color-border);
+padding: 3px var(--space-3);
+border-radius: var(--radius-sm);
+}
+
+/* Acciones */
+.project-card__actions {
+display: flex;
+gap: var(--space-3);
+padding: var(--space-4) var(--space-6) var(--space-6);
+border-top: 1px solid var(--color-border);
+}
+
+
+/* ============================================================
+    9. CONTACTO
+    ============================================================ */
 .contact__sub {
 font-size: var(--text-lg);
 color: var(--color-text-muted);
@@ -955,4 +1116,207 @@ color: var(--color-text-muted);
     transition-duration: 0.01ms !important;
 }
 html { scroll-behavior: auto; }
+}
+
+/* ============================================================
+   15. FILTROS DE PROYECTOS
+   ============================================================ */
+
+/* Contenedor de botones de filtro — Flexbox horizontal con wrap */
+.projects__filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-12);
+  /* Alineado a la izquierda, mismo margen visual que el grid */
+}
+
+/* Botón de filtro base */
+.filter-btn {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  background-color: transparent;
+  border: 1.5px solid var(--color-border);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: color var(--transition), border-color var(--transition),
+              background-color var(--transition), transform var(--transition);
+}
+
+.filter-btn:hover {
+  color: var(--color-text);
+  border-color: var(--color-accent);
+}
+
+/* Estado activo — relleno con acento */
+.filter-btn--active {
+  color: #fff;
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.filter-btn:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* Tarjetas ocultas por el filtro JS */
+.project-card--hidden {
+  display: none;
+}
+
+/* Animación de aparición al filtrar */
+.project-card--visible {
+  animation: cardAppear 250ms ease forwards;
+}
+
+@keyframes cardAppear {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mensaje "sin resultados" */
+.projects__empty {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  text-align: center;
+  padding: var(--space-16) 0;
+  grid-column: 1 / -1;
+}
+
+
+/* ============================================================
+   16. SECCIÓN TECNOLOGÍAS POR CATEGORÍA
+   ============================================================ */
+.tech-section {
+  background-color: var(--color-bg);
+}
+
+/* Grid de 3 categorías — 1 columna en móvil, 3 en desktop */
+.tech-categories {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+}
+
+@media (min-width: 640px) {
+  .tech-categories {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .tech-categories {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Tarjeta de categoría */
+.tech-category {
+  padding: var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-card);
+  transition: border-color var(--transition);
+}
+
+.tech-category:hover {
+  border-color: var(--color-accent);
+}
+
+/* Header de la categoría — icono + título en fila */
+.tech-category__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.tech-category__icon {
+  color: var(--color-accent);
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.tech-category__title {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--color-text);
+  letter-spacing: 0.04em;
+}
+
+/* Lista de tecnologías */
+.tech-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* Fila: logo + nombre + barra de nivel */
+.tech-item {
+  display: grid;
+  grid-template-columns: 20px 1fr auto;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* Logo de tecnología (SVG coloreado) */
+.tech-item__logo {
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Nombre de la tecnología */
+.tech-item__name {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Barra de nivel — contenedor */
+.tech-item__bar {
+  width: 72px;
+  height: 3px;
+  background-color: var(--color-border);
+  border-radius: 99px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+/* Relleno interno de la barra — el ancho viene inline del HTML */
+.tech-item__bar span {
+  display: block;
+  height: 100%;
+  background-color: var(--color-accent);
+  border-radius: 99px;
+  /* Animación de entrada activada por JS con Intersection Observer */
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 600ms cubic-bezier(.4,0,.2,1);
+}
+
+/* Clase agregada por JS cuando la sección es visible */
+.tech-item__bar.is-animated span {
+  transform: scaleX(1);
 }
